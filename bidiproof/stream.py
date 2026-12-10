@@ -69,6 +69,15 @@ class StreamEngine:
     def raw_bytes(self) -> bytes:
         return self._raw_bytes
 
+    @property
+    def buffered_bytes(self) -> bytes:
+        """Bytes held by the decoder that do not yet form a full character.
+
+        A multi-byte mark (bidi closer, footnote closer) split across feeds
+        leaves its leading bytes here until the tail arrives.
+        """
+        return self._decoder.getstate()[0]
+
     # -- layout views ------------------------------------------------------
     def layout_paragraph(self, text: str, base_offset: int):
         """Return glyphs for one paragraph laid at the current width."""
