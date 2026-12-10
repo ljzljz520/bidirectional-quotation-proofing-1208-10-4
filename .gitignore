@@ -23,3 +23,6 @@ __pycache__/
 *.log
 .env
 .env.*
+
+# native build artifact (rebuild via build_native.sh)
+*.so
